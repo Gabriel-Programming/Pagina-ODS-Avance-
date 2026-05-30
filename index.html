@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Recicla - Tu Guía de Residuos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-text">guía<span class="logo-accent">recicla</span></span>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link">Historial</a>
+                <a href="#" class="nav-link">Favoritos</a>
+                <a href="#" class="nav-link">Estadísticas</a>
+            </nav>
+            <div class="user-icon" id="userIcon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-text">
+                <p class="hero-subtitle">TU GUÍA DE RESIDUOS</p>
+                <h1 class="hero-title">¿Qué quieres <span class="accent-text">reciclar</span> hoy?</h1>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="Ej: botella plástica, cartón, pila..."
+                    autocomplete="off"
+                >
+                <button class="search-btn" id="searchBtn">Buscar</button>
+            </div>
+
+            <!-- Category Buttons -->
+            <div class="categories">
+                <button class="category-btn" data-category="plastico">
+                    <span class="category-icon">♻️</span>
+                    <span>Plástico</span>
+                </button>
+                <button class="category-btn" data-category="vidrio">
+                    <span class="category-icon">🍷</span>
+                    <span>Vidrio</span>
+                </button>
+                <button class="category-btn" data-category="papel">
+                    <span class="category-icon">📄</span>
+                    <span>Papel</span>
+                </button>
+                <button class="category-btn" data-category="electronico">
+                    <span class="category-icon">🔌</span>
+                    <span>Electrónicos</span>
+                </button>
+                <button class="category-btn" data-category="organico">
+                    <span class="category-icon">🌱</span>
+                    <span>Orgánico</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <!-- Search Results List -->
+            <div class="search-results-list" id="searchResultsList" style="display: none;">
+                <h3 class="results-title">Resultados encontrados</h3>
+                <div class="results-grid" id="resultsGrid"></div>
+            </div>
+
+            <div class="results-container">
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="result-header">
+                        <h2 class="product-name" id="productName">Botella plástica</h2>
+                        <div class="recycling-indicator" id="recyclingIndicator">
+                            <span class="indicator-icon">✓</span>
+                            <span class="indicator-text">Sí se recicla</span>
+                        </div>
+                    </div>
+
+                    <!-- Instructions -->
+                    <div class="instructions-section">
+                        <h3 class="section-title">Instrucciones</h3>
+                        <ol class="instructions-list" id="instructionsList">
+                            <li>Lavar el envase por dentro</li>
+                            <li>Retirar la tapa y etiqueta</li>
+                            <li>Aplastar para reducir volumen</li>
+                            <li>Depositar en contenedor amarillo</li>
+                        </ol>
+                    </div>
+
+                    <!-- Warnings -->
+                    <div class="warnings-section">
+                        <h3 class="section-title">Evitar</h3>
+                        <div class="warning-box" id="warningBox">
+                            <p>No mezclar con residuos orgánicos ni con envases que contengan restos de comida.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Section -->
+                <div class="video-section">
+                    <div class="video-container">
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5zm8 7l5 4H8l5-4z"></path>
+                            </svg>
+                        </div>
+                        <button class="play-btn" id="playBtn">
+                            <span>Reproducir</span>
+                        </button>
+                    </div>
+                    <p class="video-label">TUTORIAL EN VIDEO</p>
+                    <h4 class="video-title">Cómo reciclar correctamente en casa</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <section class="empty-state" id="emptyState">
+            <div class="empty-state-content">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L7.414 19"></path>
+                </svg>
+                <p>Busca un producto para comenzar</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer"></footer>
+
+    <!-- History Modal -->
+    <div class="history-modal" id="historyModal">
+        <div class="history-modal-content">
+            <div class="history-modal-header">
+                <h2>Historial</h2>
+                <button class="close-history" id="closeHistory">✕</button>
+            </div>
+            
+            <div class="history-modal-body">
+                <!-- Recent Searches -->
+                <div class="history-section">
+                    <h3 class="history-section-title">Búsquedas Recientes</h3>
+                    <div class="history-items">
+                        <div class="history-item">
+                            <svg class="history-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <div class="history-item-content">
+                                <p class="history-item-text">Botella plástica</p>
+                                <span class="history-item-time">Hace 2 horas</span>
+                            </div>
+                            <button class="history-item-action">×</button>
+                        </div>
+                        <div class="history-item">
+                            <svg class="history-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <div class="history-item-content">
+                                <p class="history-item-text">Cartón</p>
+                                <span class="history-item-time">Hace 5 horas</span>
+                            </div>
+                            <button class="history-item-action">×</button>
+                        </div>
+                        <div class="history-item">
+                            <svg class="history-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <div class="history-item-content">
+                                <p class="history-item-text">Móvil viejo</p>
+                                <span class="history-item-time">Ayer</span>
+                            </div>
+                            <button class="history-item-action">×</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed -->
+                <div class="history-section">
+                    <h3 class="history-section-title">Productos Vistos</h3>
+                    <div class="history-grid">
+                        <div class="history-card">
+                            <div class="history-card-icon">♻️</div>
+                            <p class="history-card-title">Botella plástica</p>
+                            <span class="history-card-badge recyclable">Reciclable</span>
+                            <span class="history-card-time">Hace 2 horas</span>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-card-icon">📄</div>
+                            <p class="history-card-title">Cartón</p>
+                            <span class="history-card-badge recyclable">Reciclable</span>
+                            <span class="history-card-time">Hace 5 horas</span>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-card-icon">🔌</div>
+                            <p class="history-card-title">Móvil viejo</p>
+                            <span class="history-card-badge recyclable">Reciclable</span>
+                            <span class="history-card-time">Ayer</span>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-card-icon">🍷</div>
+                            <p class="history-card-title">Botella de vidrio</p>
+                            <span class="history-card-badge recyclable">Reciclable</span>
+                            <span class="history-card-time">2 días</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Actions -->
+                <div class="history-section">
+                    <div class="history-actions">
+                        <button class="history-action-btn">Limpiar historial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
